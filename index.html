@@ -1,0 +1,100 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jio STB Quick Launcher & Game Loader</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    .remote-btn:focus, .remote-btn:hover {
+      outline: 4px solid #facc15;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
+
+  <div class="max-w-2xl w-full bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <span class="px-3 py-1 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-full text-xs font-semibold">
+        JioOS 2.0 Browser Bridge
+      </span>
+      <span class="text-xs text-zinc-400">D-Pad / Remote Ready</span>
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+      Jio STB Settings & Game Launcher
+    </h1>
+    <p class="text-sm text-zinc-400 mb-6 leading-relaxed">
+      Web browsers cannot change Android system permissions automatically for security, but clicking the buttons below uses Android <code class="text-amber-400">intent://</code> shortcuts to try opening the hidden system menus directly!
+    </p>
+
+    <!-- Hidden Android Intent Shortcuts -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <a href="intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end"
+         class="remote-btn block text-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-5 rounded-xl transition">
+        🔓 Open Unknown Sources
+      </a>
+
+      <a href="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end"
+         class="remote-btn block text-center bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-bold py-4 px-5 rounded-xl transition">
+        🛠️ Open Developer Options
+      </a>
+
+      <a href="intent:#Intent;action=android.settings.SETTINGS;end"
+         class="remote-btn block text-center bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-bold py-4 px-5 rounded-xl transition">
+        ⚙️ Open Native Android Settings
+      </a>
+
+      <a href="intent:#Intent;action=android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS;end"
+         class="remote-btn block text-center bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-bold py-4 px-5 rounded-xl transition">
+        📦 Open All Apps List
+      </a>
+    </div>
+
+    <!-- Custom Game URL Loader -->
+    <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-5">
+      <h2 class="text-base font-bold text-amber-400 mb-2">
+        🚀 Easiest Way to Import HTML Games (No Root / No APK!)
+      </h2>
+      <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
+        Since JioOS blocks APK installers, host your HTML game on your free <strong>Nest server</strong> (<code class="text-zinc-200">thumbdashpro.b.hackclub.app</code>) or <strong>GitHub Pages</strong>, then enter the link below or open it straight in JioPages!
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="game-url" type="text" value="https://thumbdashpro.b.hackclub.app/doom.html"
+               class="flex-1 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+               placeholder="Enter your hosted HTML game URL..." />
+        <button id="launch-btn" onclick="launchGame()"
+                class="remote-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl transition">
+          ▶ Launch Game
+        </button>
+      </div>
+      <p id="status-msg" class="text-xs text-zinc-400 mt-3"></p>
+    </div>
+  </div>
+
+  <script>
+    function launchGame() {
+      const urlInput = document.getElementById('game-url').value.trim();
+      const statusMsg = document.getElementById('status-msg');
+      if (!urlInput) {
+        statusMsg.textContent = 'Please enter a valid web link first.';
+        statusMsg.className = 'text-xs text-red-400 mt-3';
+        return;
+      }
+      statusMsg.textContent = 'Opening ' + urlInput + '...';
+      statusMsg.className = 'text-xs text-emerald-400 mt-3';
+      window.location.href = urlInput;
+    }
+  </script>
+</body>
+</html>
+```
